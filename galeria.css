@@ -1,0 +1,73 @@
+@font-face{font-family:Onest;src:url(assets/onest.woff2) format('woff2');font-weight:400 800;font-style:normal;font-display:swap}
+:root{font:400 16px/1.5 Onest,Arial,sans-serif;color:#092950;background:#f4f8fc;scrollbar-color:#6087aa #edf6fe}
+*{box-sizing:border-box}
+body,p,h1,h2{margin:0}
+[hidden],.phone,[data-format=phone] .desk{display:none!important}
+button,select{cursor:pointer;font:inherit;background:transparent;color:inherit;border:none}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid #0254bb;outline-offset:5px}
+main{width:min(91%,1550px);margin:auto}
+header,.mark,.heading,.devices,.devices button,.action,.bar,.bar a,h2,footer{display:flex;align-items:center}
+header,.heading,footer,.bar{justify-content:space-between;gap:18px}
+header{padding:26px 0;border-bottom:1px solid #cad9ea;color:#405c79;font-size:15px}
+.mark{font-size:24px;letter-spacing:-.04em;font-weight:700;gap:12px;color:#072c5d}
+.mark img{border-radius:50%}
+.heading{margin:clamp(28px,2.6vw,55px) 0 32px}
+h1{font-weight:600;letter-spacing:-.038em;font-size:clamp(32px,3.35vw,54px);line-height:1.1}
+p{color:#39536e;margin-top:12px;text-wrap:pretty}
+.heading p{font-size:18px}
+.devices{padding:4px;border-radius:36px;background:#e0ebf6;gap:4px}
+.devices button{font-size:15px;gap:8px;padding:0 17px;min-height:44px;font-weight:500;border-radius:36px;transition:background-color .2s}
+.devices button:hover{background:#fff}
+.devices [aria-pressed=true],.devices [aria-pressed=true]:hover{background:#064ca7;color:white}
+.options{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:34px 2.3vw}
+.option{display:flex;flex-direction:column;grid-column:span 2}
+.latest{grid-column:span 3}
+.latest h2 span{color:white;background:#064ca7}
+.shot{border-radius:12px;overflow:hidden;box-shadow:0 10px 32px #1b467c16;background:#dfebf7;display:flex;align-items:center;justify-content:center}
+.shot img{width:100%;height:auto;display:block;transition:transform .35s cubic-bezier(.17,.84,.28,1)}
+.option:hover img{transform:scale(1.018)}
+[data-format=phone] .phone{display:block!important;max-width:min(66%,233px)}
+[data-format=phone] .shot{padding:16px 0}
+h2{font-size:clamp(21px,1.9vw,32px);gap:12px;font-weight:600;letter-spacing:-.03em;margin-top:20px}
+h2 span{font-size:16px;letter-spacing:0;background:#d9eafc;color:#004da7;border-radius:50%;height:33px;width:33px;display:grid;place-items:center}
+.option p{max-width:56ch;margin:8px 0 10px}
+.action{color:#064ba3;gap:12px;font-weight:600;margin-top:auto;min-height:44px}
+.action svg{transition:transform .22s}
+.option:hover .action svg{transform:translateX(5px)}
+footer{border-top:1px solid #cad9ea;margin:46px 0 0;padding:22px 0 32px;color:#465e7a;font-size:13px}
+#viewer{height:100vh;height:100dvh;display:flex;flex-direction:column;background:#cfdae6}
+.bar{background:white;padding:7px 2.1vw;border-bottom:1px solid #d4ddeb;gap:1.8vw}
+.bar a{font-size:15px;font-weight:500;gap:9px;min-height:44px;justify-content:center;min-width:44px}
+.bar a:hover{color:#004da7}
+.bar .devices{margin-left:auto}
+.bar select{background:#eef4fa;padding:8px;border-radius:7px;min-height:44px;font-weight:600}
+iframe{margin:0 auto;display:block;flex:1;border:0;width:100%;min-height:0;background:white}
+[data-format=phone] iframe{width:min(100%,390px)}
+@media(min-width:1150px){
+ [data-format=phone] .options{grid-template-columns:repeat(5,minmax(0,1fr));gap:1.55vw}
+ [data-format=phone] .option{grid-column:span 1}
+ [data-format=phone] .option h2{font-size:clamp(17px,1.4vw,23px);gap:7px}
+ [data-format=phone] .option h2 span{width:28px;height:28px;font-size:14px;flex-shrink:0}
+ [data-format=phone] .option p{font-size:15px}
+ [data-format=phone] .phone{max-width:min(80%,221px)}
+}
+@media(max-width:950px){.heading{align-items:flex-start;flex-direction:column;gap:16px}.options{gap:24px}.option p{font-size:15px}.bar a span{display:none}h2{font-size:19px;gap:7px}}
+@media(max-width:790px){
+ main{width:min(88%,520px)}
+ header{padding:18px 0}
+ header>span{display:none}
+ .heading{margin:32px 0 23px}
+ .heading p{font-size:16px}
+ .options{grid-template-columns:1fr;gap:32px}
+ .option{grid-column:span 1}
+ h2{margin-top:18px;font-size:24px}
+ .mark{font-size:21px}.mark img{width:40px;height:40px}
+ .devices button{padding:0 14px}
+ .bar .devices{display:none}
+ .bar{padding:6px 3%}
+ .option p{margin:8px 0}
+ footer{align-items:start;flex-direction:column}
+ [data-format=phone] iframe{width:100%}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
